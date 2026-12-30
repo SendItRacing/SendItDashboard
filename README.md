@@ -1,124 +1,130 @@
 # Send It Dashboard
 
-A purpose-built SimHub dashboard for **Le Mans Ultimate**. Fuel and Virtual Energy strategy, clear race information, and high-visibility warnings in one display.
+A purpose-built SimHub dashboard for **Le Mans Ultimate**: strategy, race information and practice feedback in one clear display.
 
-[Download latest release](https://github.com/SendItRacing/SendItDashboard/releases/latest) · [Quick guide](docs/Quick-Guide.pdf) · [All releases](https://github.com/SendItRacing/SendItDashboard/releases)
+[Stable release](https://github.com/SendItRacing/SendItDashboard/releases/latest) · [1.2.4 beta](https://github.com/SendItRacing/SendItDashboard/releases/tag/v1.2.4) · [Quick guide](docs/Quick-Guide.pdf) · [All releases](https://github.com/SendItRacing/SendItDashboard/releases)
 
-![Send It Dashboard — Fuel Save](docs/images/04-fuel-save.png)
+![Race display](docs/images/v124-01-race.png)
 
-## Get started
+## Start here
 
-1. Download the setup EXE from Releases.
-2. Install outside an active race. Enable the plugin if SimHub asks.
-3. Open Send It Dashboard in SimHub and assign your wheel controls.
+1. Download the signed Setup EXE from the release you want. Install outside an active race.
+2. Open Send It Dashboard inside SimHub.
+3. Set up Modules and assign your wheel controls in Settings > Bindings.
+4. Include Beta releases in Settings > Updates only if you want beta updates.
 
-## Features
+## New SimHub interface
 
-### Main display
+Modules opens by default, with Data / Lap Time. Training has its own page, and Settings contains General / Bindings / Updates. Verified update availability stays visible in the header across tabs.
 
-Fuel-only and Virtual Energy cars. Live fuel/energy estimates, delta, session data and tyre wear.
+![Modules](docs/images/v124-simhub-modules.png)
 
-![Main display](docs/images/01-lmp2-overview.png)
+![Training](docs/images/v124-simhub-training.png)
 
-### Hybrid & Virtual Energy
+![Bindings](docs/images/v124-simhub-bindings.png)
 
-Energy strategy and SoC where supported. Magenta above 95%, red below 10%.
+## Dashboard pages
 
-![Hybrid & Virtual Energy](docs/images/02-hypercar-overview.png)
+### Race
 
-### Tyres
+Fuel / VE strategy, lap timing, class position, brake bias and four-wheel tyre monitoring.
 
-Remaining wear is shown to one decimal; small values show average wear per lap to two decimals. A red badge highlights sudden heavy loss for 10 seconds. Tyre colours follow operating temperature.
+![Race](docs/images/v124-01-race.png)
 
-![Tyres](docs/images/26-tyre-wear-alert.png)
+### Hypercar & battery
 
-### Low battery SoC
+Magenta SoC at high charge, red at low charge; fuel/energy and electronics depend on class.
 
-A red SoC badge highlights a battery below 10%.
+![Hypercar & battery](docs/images/v124-02-hypercar.png)
 
-![Low battery SoC](docs/images/25-soc-low.png)
+### Low SoC & tyre wear
 
-### Electronics
+Red small wear badges highlight rapid loss for 10 seconds; temperature colours follow native targets.
 
-See active settings and changes from the current outing.
+![Low SoC & tyre wear](docs/images/v124-15-low-soc.png)
 
-![Electronics](docs/images/03-electronics.png)
+### Controls
 
-### Fuel Save
+Changes from the current outing, brake bias percentages and supported electronics.
 
-Compare projected consumption with stint targets and required saving.
+![Controls](docs/images/v124-04-hypercar-controls.png)
 
-![Fuel Save](docs/images/04-fuel-save.png)
+### Strategy
 
-### Hypercar controls
+Fuel Save targets, calculated Fuel Ratio and refill. Ratio is an estimate, not the native internal recommendation.
 
-ARB, power map and brake migration appear when supported.
-
-![Hypercar controls](docs/images/05-hypercar-controls.png)
+![Strategy](docs/images/v124-05-strategy.png)
 
 ### Relative
 
-Nearest eligible cars ahead and behind, with class badges, last lap and catch ETA when available.
+Class badges, ahead/behind gap and Catch ETA. Hide the page when alone.
 
-![Relative](docs/images/06-relative.png)
+![Relative](docs/images/v124-06-relative.png)
+
+### Damage
+
+Damage percentages, detachable parts and repair estimate when data is available.
+
+![Damage](docs/images/v124-07-damage.png)
+
+### Pit Strategy
+
+Request holds the page until manual input or context reset. Selected tyres, refill, repairs and estimated stationary stop time; page navigation stays visible below the limiter warning.
+
+![Pit Strategy](docs/images/v124-08-pit-strategy.png)
+
+### Practice lap summary
+
+Compare completed lap and sectors to recorded personal best. Configurable practice-only popup.
+
+![Practice lap summary](docs/images/v124-09-lap-summary.png)
+
+### Stint Analysis
+
+Best and ideal times, best/average slip shares, sector gains and tyre wear.
+
+![Stint Analysis](docs/images/v124-10-stint-analysis.png)
 
 ### Setup Memory
 
-Review changed settings in IGN OFF, plus calculated fuel ratio on supported cars.
+Changed on-track target values, signed garage adjustments and a green match mark.
 
-![Setup Memory](docs/images/09-setup-memory-fuel-ratio.png)
+![Setup Memory](docs/images/v124-11-setup-memory.png)
 
-### Lap timing
+### Update notice
 
-Lap-time modes, class-best purple delta and predicted class position.
+Build and verified update notice share one line on ignition-off and idle screens.
 
-![Lap timing](docs/images/20-predicted-class-position.png)
+![Update notice](docs/images/v124-12-update-available.png)
 
-### Faster Class Warning
+## Flags & alerts
 
-An early cyan alert when a higher-class car is estimated to be closing; independent of lap validity.
+High-visibility flags, pit limiter, engine-off, nearby car and faster-class warnings. Warning visibility depends on the available telemetry and selected settings.
 
-![Faster Class Warning](docs/images/12-faster-class-warning.png)
+## Bindings
 
-### Warnings
-
-High-visibility alerts for rapid recognition.
-
-<table>
-
-<tr><td width="50%"><b>Pit limiter</b><br><img src="docs/images/10-pit-limiter.png" width="100%" alt="Pit limiter"></td><td width="50%"><b>Engine off</b><br><img src="docs/images/11-engine-off.png" width="100%" alt="Engine off"></td></tr>
-
-<tr><td width="50%"><b>Faster class approaching</b><br><img src="docs/images/12-faster-class-warning.png" width="100%" alt="Faster class approaching"></td><td width="50%"><b>Yellow flag</b><br><img src="docs/images/13-yellow-flag.png" width="100%" alt="Yellow flag"></td></tr>
-
-<tr><td width="50%"><b>Blue flag</b><br><img src="docs/images/14-blue-flag.png" width="100%" alt="Blue flag"></td><td width="50%"><b>Car alongside</b><br><img src="docs/images/15-side-by-side.png" width="100%" alt="Car alongside"></td></tr>
-
-<tr><td width="50%"><b>Low-speed traffic warning</b><br><img src="docs/images/16-slow-car-warning.png" width="100%" alt="Low-speed traffic warning"></td><td width="50%"><b>Lift & coast</b><br><img src="docs/images/17-lift-and-coast.png" width="100%" alt="Lift & coast"></td></tr>
-
-<tr><td width="50%"><b>Electronics change</b><br><img src="docs/images/19-electronics-change.png" width="100%" alt="Electronics change"></td><td width="50%"><b>Idle</b><br><img src="docs/images/18-idle.png" width="100%" alt="Idle"></td></tr>
-
-</table>
-
-## Controls
-
-| Bind | Action |
+| Control | Action |
 | --- | --- |
+| Auto Refuel | Apply the calculated refill to the MFD |
+| Data Module | Cycle enabled pages, dismiss automatic page / toggle setup memory in garage |
+| Toggle Lap-Time Module | Toggle lap-time group |
+| Change Lap-Time Mode | Cycle enabled modes |
+| Toggle Delta | Toggle delta |
 
-| Auto Refuel | Apply calculated refill to the pit menu |
+## Important notes
 
-| Data Module | Cycle lower pages / toggle Setup Memory in garage |
+- LMU only; availability varies by vehicle, class and telemetry.
+- Pit stop estimate is stationary service duration, not a total pit-lane loss.
+- Adaptive slip references are empirical driving comparisons, not a physical tyre optimum.
+- PC Stats needs MSI Afterburner integration and RivaTuner for FPS.
+- Overlay opacity affects the black background only; enable transparency in the dashboard window.
 
-| Toggle Lap-Time Module | Show or hide lap-time module |
+## Release notes
 
-| Change Lap-Time Mode | Cycle lap-time and prediction modes |
-
-| Toggle Delta | Show or hide delta display |
-
-## What changed in 1.1.0
-
-See the [release notes](CHANGELOG.md) and [full release history](https://github.com/SendItRacing/SendItDashboard/releases).
+[1.2.4 beta changes](docs/CHANGELOG-1.2.4.md) · [Release history](https://github.com/SendItRacing/SendItDashboard/releases)
 
 ## Support
 
-Report issues through GitHub with your build number, car, session and a screenshot if possible.
+Report your build, car, session and lap with a screenshot if possible.
 
-*Images are illustrative renders of the 1.1.0 dashboard with example telemetry, not live recordings. Features depend on car and telemetry availability.*
+*Illustrative renders and design previews with example telemetry, not live recordings.*
