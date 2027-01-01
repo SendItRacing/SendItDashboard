@@ -1,130 +1,136 @@
-# Send It Dashboard
+<p align="center"><img src="docs/images/v127-logo.png" width="370" alt="Send It Dashboard"></p>
 
-A purpose-built SimHub dashboard for **Le Mans Ultimate**: strategy, race information and practice feedback in one clear display.
+# Built by racers. For racers.
 
-[Stable release](https://github.com/SendItRacing/SendItDashboard/releases/latest) · [1.2.4 beta](https://github.com/SendItRacing/SendItDashboard/releases/tag/v1.2.4) · [Quick guide](docs/Quick-Guide.pdf) · [All releases](https://github.com/SendItRacing/SendItDashboard/releases)
+A purpose-built SimHub dashboard for **Le Mans Ultimate**: strategy, race information and practice feedback.
 
-![Race display](docs/images/v124-01-race.png)
+[Stable release](https://github.com/SendItRacing/SendItDashboard/releases/latest) · [1.2.10 beta](https://github.com/SendItRacing/SendItDashboard/releases/tag/v1.2.10) · [Quick guide](docs/Quick-Guide.pdf) · [All releases](https://github.com/SendItRacing/SendItDashboard/releases)
+
+![Race display](docs/images/v127-race.png)
 
 ## Start here
 
-1. Download the signed Setup EXE from the release you want. Install outside an active race.
-2. Open Send It Dashboard inside SimHub.
-3. Set up Modules and assign your wheel controls in Settings > Bindings.
-4. Include Beta releases in Settings > Updates only if you want beta updates.
+1. Download the Setup EXE from the desired release. Close LMU first.
+2. Open **Send It Dashboard** in SimHub. Home shows the installed version, available verified update and most recent saved practice session.
+3. In Modules arrange Data and Lap Time; Settings > Bindings assigns wheel or keyboard inputs.
+4. Home > Updates: enable Include Beta releases if you want beta updates. Choose Download & Install and confirm. Compatible signed releases install without a separate installer window; Windows may request administrator permission. SimHub restarts. Older installed clients need one final conventional setup.
 
-## New SimHub interface
+## What's new in 1.2.10 beta
 
-Modules opens by default, with Data / Lap Time. Training has its own page, and Settings contains General / Bindings / Updates. Verified update availability stays visible in the header across tabs.
+- In-app updates: one confirmation, signed manifest and installer checksum verification, automatic restart and existing backup/rollback. No separate installer window with compatible releases. Windows UAC may still appear.
+- Discover contains only six highlights: Auto Refuel, Dynamic Fuel Save, Damage & Repairs, Dynamic Pit Duration, Setup Memory and Pit Speed Warning. No search or categories.
+- Dashboard layout and driving calculations are unchanged from 1.2.8.
 
-![Modules](docs/images/v124-simhub-modules.png)
+### Included from 1.2.7
 
-![Training](docs/images/v124-simhub-training.png)
+- New identity and Home; separate Sessions tab; Discover highlights with illustrative samples.
+- Focused module thumbnails, grouped Training settings and Smart Bindings.
+- Live slip indicator stays in Modules > Data > Appearance, independent of Training.
+- Updates reachable from Home and the header; signed release-channel mechanism.
+- New dashboard revision 1.0.46 with Si in Empty / Idle and ignition-off state; consistent Strategy refill font size.
+- Existing driving calculations retained. Setup Insights remains under construction.
 
-![Bindings](docs/images/v124-simhub-bindings.png)
+## Features
+### Auto Refuel
 
-## Dashboard pages
+One dedicated input applies the calculated fuel or VE refill to the selected pit menu.
 
-### Race
+![Auto Refuel](docs/images/v127-autorefuel.png)
 
-Fuel / VE strategy, lap timing, class position, brake bias and four-wheel tyre monitoring.
+### Dynamic Fuel Save
 
-![Race](docs/images/v124-01-race.png)
+Live consumption, next-lap targets, refill and estimated Fuel Ratio.
 
-### Hypercar & battery
+![Dynamic Fuel Save](docs/images/v127-strategy.png)
 
-Magenta SoC at high charge, red at low charge; fuel/energy and electronics depend on class.
+### Damage and repairs
 
-![Hypercar & battery](docs/images/v124-02-hypercar.png)
+Damage percentages, detachable parts and native repair estimates when available.
 
-### Low SoC & tyre wear
+![Damage and repairs](docs/images/v127-damage.png)
 
-Red small wear badges highlight rapid loss for 10 seconds; temperature colours follow native targets.
+### Dynamic Pit Strategy
 
-![Low SoC & tyre wear](docs/images/v124-15-low-soc.png)
+Stationary service estimate changes with selected tyres, refuel and repairs.
 
-### Controls
+![Dynamic Pit Strategy](docs/images/v127-pit.png)
 
-Changes from the current outing, brake bias percentages and supported electronics.
+### Pit speed warning
 
-![Controls](docs/images/v124-04-hypercar-controls.png)
+Green when safe; red when speeding with limiter active.
 
-### Strategy
-
-Fuel Save targets, calculated Fuel Ratio and refill. Ratio is an estimate, not the native internal recommendation.
-
-![Strategy](docs/images/v124-05-strategy.png)
-
-### Relative
-
-Class badges, ahead/behind gap and Catch ETA. Hide the page when alone.
-
-![Relative](docs/images/v124-06-relative.png)
-
-### Damage
-
-Damage percentages, detachable parts and repair estimate when data is available.
-
-![Damage](docs/images/v124-07-damage.png)
-
-### Pit Strategy
-
-Request holds the page until manual input or context reset. Selected tyres, refill, repairs and estimated stationary stop time; page navigation stays visible below the limiter warning.
-
-![Pit Strategy](docs/images/v124-08-pit-strategy.png)
-
-### Practice lap summary
-
-Compare completed lap and sectors to recorded personal best. Configurable practice-only popup.
-
-![Practice lap summary](docs/images/v124-09-lap-summary.png)
-
-### Stint Analysis
-
-Best and ideal times, best/average slip shares, sector gains and tyre wear.
-
-![Stint Analysis](docs/images/v124-10-stint-analysis.png)
+![Pit speed warning](docs/images/v127-limiter.png)
 
 ### Setup Memory
 
-Changed on-track target values, signed garage adjustments and a green match mark.
+Only changed supported settings, with garage adjustment and matching confirmation.
 
-![Setup Memory](docs/images/v124-11-setup-memory.png)
+![Setup Memory](docs/images/v127-setup.png)
 
-### Update notice
+### Tyre wear
 
-Build and verified update notice share one line on ignition-off and idle screens.
+Remaining life and rolling wear per lap with temperature and rapid-wear alerts.
 
-![Update notice](docs/images/v124-12-update-available.png)
+![Tyre wear](docs/images/v127-tyres.png)
 
-## Flags & alerts
+### Slip angle
 
-High-visibility flags, pit limiter, engine-off, nearby car and faster-class warnings. Warning visibility depends on the available telemetry and selected settings.
+Adaptive comparison with learned cornering reference; not a physical optimum.
 
-## Bindings
+![Slip angle](docs/images/v127-slip.png)
 
-| Control | Action |
-| --- | --- |
-| Auto Refuel | Apply the calculated refill to the MFD |
-| Data Module | Cycle enabled pages, dismiss automatic page / toggle setup memory in garage |
-| Toggle Lap-Time Module | Toggle lap-time group |
-| Change Lap-Time Mode | Cycle enabled modes |
-| Toggle Delta | Toggle delta |
+### Hypercar SoC
 
-## Important notes
+Class-aware battery status.
 
-- LMU only; availability varies by vehicle, class and telemetry.
-- Pit stop estimate is stationary service duration, not a total pit-lane loss.
-- Adaptive slip references are empirical driving comparisons, not a physical tyre optimum.
-- PC Stats needs MSI Afterburner integration and RivaTuner for FPS.
-- Overlay opacity affects the black background only; enable transparency in the dashboard window.
+![Hypercar SoC](docs/images/v127-soc.png)
 
-## Release notes
+### Electronics
 
-[1.2.4 beta changes](docs/CHANGELOG-1.2.4.md) · [Release history](https://github.com/SendItRacing/SendItDashboard/releases)
+Signed cumulative changes and brake bias percentage.
 
-## Support
+![Electronics](docs/images/v127-electronics.png)
 
-Report your build, car, session and lap with a screenshot if possible.
+### Relative
 
-*Illustrative renders and design previews with example telemetry, not live recordings.*
+Class, ahead/behind gap and catch ETA where available.
+
+![Relative](docs/images/v127-relative.png)
+
+### Delta OFF
+
+Small improvement indication even when the delta display is hidden.
+
+![Delta OFF](docs/images/v127-delta.png)
+
+### Practice lap summary
+
+Compare valid lap and sector times with previous personal best.
+
+![Practice lap summary](docs/images/v127-popup.png)
+
+### Stint analysis
+
+Best/ideal lap, consumption, wear and slip distribution; practice, ignition off.
+
+![Stint analysis](docs/images/v127-stint.png)
+
+### Modules
+
+Arrange and enable data and lap modes. Damage and Pit Strategy use contextual controls.
+
+![Modules](docs/images/v127-modules.png)
+
+### Smart Bindings
+
+One input, separate driving and garage actions. Optional native hold.
+
+![Smart Bindings](docs/images/v127-bindings.png)
+
+### Session History
+
+Local archive with filters, stint/lap detail, CSV export and explicit clear.
+
+![Session History](docs/images/v127-history.png)
+
+> Illustrations use sample data. Availability depends on class, vehicle and LMU telemetry. The beta is for testing; install outside an active race. Setup Insights is under construction. No external telemetry plugins required. PC stats require MSI Afterburner / RTSS integration.
